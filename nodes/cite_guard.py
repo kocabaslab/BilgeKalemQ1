@@ -42,8 +42,8 @@ def run_cite_guard(state: AetherState) -> dict:
         "small molecule screening hematopoietic stem progenitor cells clinical transplantation",
     ]
 
-    verified_list = []
-    seen_dois = set()
+    verified_list = list(state.get("citations", []))
+    seen_dois = {c.doi for c in verified_list}
 
     # 1. Semantic Scholar taraması
     for q in queries:

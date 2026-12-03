@@ -13,3 +13,4 @@ sablonlar/*.docx
 sablonlar/*.dot
 !sablonlar/.gitkeep
 deneme makale_1/
+self_papers_catalog.json
