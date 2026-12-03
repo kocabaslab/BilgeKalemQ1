@@ -1,31 +1,63 @@
-# BilgeKalemQ1
+# BilgeKalemQ1 — Otonom Yerel Q1 Bilimsel Makale ve Hakem Sistemi
 
-**BilgeKalemQ1**, Ubuntu 24.04 ve yerel **Ollama** modelleri üzerinde çalışan, gizlilik odaklı, uçtan uca otonom bir Q1 bilimsel makale yazım, figür küratörlüğü, çapraz atıf doğrulama ve çift turlu hakem değerlendirme sistemidir.
+**BilgeKalemQ1**, araştırmacıların deney verilerini ve geçmiş yayınlarını kullanarak **tamamen yerel Ollama modelleri** üzerinde **Q1 seviyesinde** dergiye hazır bilimsel makale üreten çok ajanlı bir yapay zeka sistemidir. Tüm işlemler Ubuntu 24.04 iş istasyonunuzda güvenle gerçekleştirilir.
 
-## Temel Özellikler
+---
 
-* **StyleDNA (Akademik Parmak İzi):** Araştırmacının önceki yayınlarını (PDF/DOCX) tarayarak üslup, metot sıralaması ve istatistiksel raporlama alışkanlıklarını vektör veritabanına (ChromaDB) ve JSON profiline işler.
-* **Otonom Figür Küratörü (`FigureCurator` & `DataLens`):** Alt klasörlerdeki karışık Word, PowerPoint, Excel ve görsel dosyalarını ayrıştırır; bilimsel grafikleri seçer, `StyleDNA` sırasına göre numaralandırır ve sayısal verilerle tutarlı *Figure Legends* üretir.
-* **Çok Aşamalı Q1 Yazar (`ChronoScribe`):** *Materials and Methods*, *Results*, *Introduction*, *Discussion* ve *Limitations* bölümlerini ayrı aşamalarda, alt başlıklarla ve yüksek akademik İngilizce ile kaleme alır.
-* **Sıfır Halüsinasyon Atıf Motoru (`CiteGuard`):** Semantic Scholar ve Crossref API üzerinden gerçek literatürü tarar, DOI doğrulaması yapar ve **MLA** formatında kaynakça oluşturur.
-* **Çift Turlu Q1 Hakem Döngüsü (`RigorJudge` ↔ `RefineForge`):** Yeni deney veya sahte veri üretmeden makaleyi iki kez Q1 hakemi sertliğinde denetler ve eksikleri *Limitations* bölümüne işler.
-* **Submission-Ready Paket (`TemplateRenderer` & `JournalCompass`):** MDPI şablonuna uygun `.docx`, `.pdf`, bağımsız `figures/` klasörü, yazar kontrol listesi (`submission_checklist.md`) ve MDPI dergi öneri tablosu üretir.
+## Sistem Mimarisi ve İş Akışı (LangGraph Pipeline)
 
-## Hızlı Kurulum (Ubuntu 24.04)
+Sistem, birbirini besleyen **7 otonom modülden** oluşur:
+
+* **0. StyleDNA:** Eski yayınlarınızı tarayarak yazar profilinizi ve üslubunuzu ChromaDB'ye kaydeder `[nomic-embed-text, qwen2.5:14b, ChromaDB]`.
+* **1. FigureCurator & DataLens:** Çok formatlı görsel ve veri dosyalarını ayrıştırır, grafikleri sıralar ve *Figure Legends* yazar `[minicpm-v, pandas, openpyxl]`.
+* **2. ChronoScribe:** Makalenin bölümlerini aşamalı olarak yüksek akademik İngilizce ile kaleme alır `[qwen2.5:14b, LangGraph]`.
+* **3. CiteGuard:** Semantic Scholar ve Crossref API üzerinden gerçek makaleleri tarar, DOI doğrular ve MLA kaynakça oluşturur `[Semantic Scholar API, Crossref]`.
+* **4. RigorJudge:** Taslağı Q1 dergi hakemi sertliğinde denetler `[deepseek-r1:14b]`.
+* **5. RefineForge:** Veri uydurmadan, mevcut verilerle tartışmayı derinleştirip kısıtları işleyerek 2 tur revizyon yapar `[qwen2.5:14b]`.
+* **6. JournalCompass & TemplateRenderer:** Resmi MDPI şablonuna metinleri ve şekilleri işler, uygun dergileri sıralar `[docxtpl, LibreOffice, Playwright]`.
+
+---
+
+## Donanım ve Sistem Gereksinimleri
+
+* **İşletim Sistemi:** Ubuntu 24.04 LTS
+* **RAM:** Minimum 32 GB (64 GB RAM önerilir)
+* **İşlemci:** Çok çekirdekli CPU (`num_thread: 16`)
+* **GPU:** Opsiyonel (4 GB+ VRAM destekli NVIDIA GPU)
+
+---
+
+## Kurulum ve Çalıştırma (Ubuntu 24.04)
+
+Depoyu klonlayıp kurulum betiğini çalıştırın:
 
 ```bash
-git clone https://github.com
+git clone "https://github.com"
 cd BilgeKalemQ1
 chmod +x install.sh
 ./install.sh
 ```
 
-## Kullanım
+### Adım Adım Kullanım
 
-1. Eski makalelerinizi `eski_makaleler/` klasörüne koyun.
-2. MDPI Word şablonunuzu `sablonlar/life-template.dot` olarak ekleyip `python sablon_hazirla.py` çalıştırın.
-3. Yeni deney verilerinizi (Word, Excel, PowerPoint, grafikler) `yeni_deney_verileri/` klasörüne atın.
-4. Sistemi başlatın:
-```bash
-./venv/bin/python main.py
-```
+1. **Akademik Parmak İzi:** Geçmiş yayınlarınızı `eski_makaleler/` klasörüne koyun.
+2. **Dergi Şablonu:** MDPI şablonunuzu `sablonlar/` klasörüne ekleyip dönüştürün:
+   ```bash
+   libreoffice --headless --convert-to docx sablonlar/life-template.dot --outdir sablonlar/
+   ./venv/bin/python sablon_hazirla.py
+   ```
+3. **Künye ve Veriler:** `proje_bilgileri.yaml` dosyasını düzenleyin ve yeni verilerinizi `yeni_deney_verileri/` klasörüne atın.
+4. **Makale Üretimi:**
+   ```bash
+   ./venv/bin/python main.py
+   ```
+
+---
+
+## Üretilen Çıktı Paketi (`ciktilar/`)
+
+* **`BilgeKalemQ1_Manuscript.docx` & `.pdf`:** MDPI formatında tamamlanmış makale kopyaları.
+* **`ciktilar/figures/`:** Yüksek çözünürlüklü figür dosyaları.
+* **`submission_checklist.md` & `dergi_onerileri.md`:** Yazar kontrol listesi ve MDPI Journal Finder önerileri.
+
+> Tam README içeriğinin detaylarını ve kod bloklarını kaynak depoda bulabilirsiniz [https://github.com].
