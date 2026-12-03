@@ -1,0 +1,16 @@
+langgraph
+langchain-ollama
+langchain-community
+langchain-text-splitters
+chromadb
+pymupdf
+docxtpl
+python-docx
+docxcompose
+pandas
+openpyxl
+pyyaml
+requests
+habanero
+playwright
+pydantic

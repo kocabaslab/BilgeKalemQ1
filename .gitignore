@@ -1,0 +1,15 @@
+venv/
+.chromadb/
+__pycache__/
+*.pyc
+author_profile.json
+eski_makaleler/*
+!eski_makaleler/.gitkeep
+yeni_deney_verileri/*
+!yeni_deney_verileri/.gitkeep
+ciktilar/*
+!ciktilar/.gitkeep
+sablonlar/*.docx
+sablonlar/*.dot
+!sablonlar/.gitkeep
+deneme makale_1/

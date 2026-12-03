@@ -1,0 +1,34 @@
+makale_meta:
+  hedef_dergi: MDPI Life
+  calisma_konusu: Comparative Assessment of Small-Molecule Phosphatase Inhibitors
+    Alexidine Dihydrochloride, AS1949490, and bpV(HOpic) on Ex Vivo Hematopoietic
+    Stem Cell Function
+  anahtar_kelime_adaylari:
+  - phosphatase inhibitors
+  - GSA
+  - drug discovery
+  - enzyme inhibition
+yazarlar:
+- ad_soyad: Fatih Kocabaş
+  kurum_no:
+  - 1
+  sorumlu_yazar: true
+  email: fatih.kocabas@atlas.edu.tr
+  orcid: 0000-0000-0000-0000
+kurumlar:
+  1: Department of Molecular Biology and Genetics, Faculty of Engineering and Natural
+    Sciences, Istanbul Atlas University, 34408 Istanbul, Türkiye
+tesekkur_ve_fon: This research received no external funding.
+sablonlar:
+  word_sablonu: sablonlar/mdpi_life_sablon.docx
+  latex_klasoru: sablonlar/mdpi_latex
+veri_eslestirme:
+- dosya: extracted_image1.png
+  veri_tablosu: Figure S2-AD MSC data.xlsx
+  kisa_aciklama: Results for extracted_image1
+- dosya: extracted_image2.png
+  veri_tablosu: Figure S1 hBM HSC data.xlsx
+  kisa_aciklama: Results for extracted_image2
+- dosya: extracted_image3.png
+  veri_tablosu: Figure UCB HSC data.xlsx
+  kisa_aciklama: Results for extracted_image3
