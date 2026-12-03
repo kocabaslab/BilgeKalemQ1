@@ -9,6 +9,10 @@ python3 -m venv venv
 ./venv/bin/python -m pip install -r requirements.txt
 ./venv/bin/playwright install chromium
 
+chmod +x BilgeKalemQ1MakalemiYaz
+mkdir -p ~/.local/bin
+ln -sf "$(pwd)/BilgeKalemQ1MakalemiYaz" ~/.local/bin/BilgeKalemQ1MakalemiYaz
+
 if ! command -v ollama &> /dev/null; then
     curl -fsSL https://ollama.com | sh
 fi
@@ -18,4 +22,4 @@ ollama pull minicpm-v
 ollama pull qwen2.5:14b
 ollama pull deepseek-r1:14b
 
-echo "=== Kurulum Tamamlandı! Çalıştırmak için: ./venv/bin/python main.py ==="
+echo "=== Kurulum Tamamlandı! Makale yazmak için terminale: BilgeKalemQ1MakalemiYaz ==="

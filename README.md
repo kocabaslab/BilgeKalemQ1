@@ -1,57 +1,19 @@
 # BilgeKalemQ1 — Otonom Yerel Q1 Bilimsel Makale ve Hakem Sistemi
 
-**BilgeKalemQ1**, araştırmacıların deney verilerini ve geçmiş yayınlarını kullanarak **tamamen yerel Ollama modelleri** üzerinde **Q1 seviyesinde** dergiye hazır bilimsel makale üreten çok ajanlı bir yapay zeka sistemidir. Tüm işlemler Ubuntu 24.04 iş istasyonunuzda güvenle gerçekleştirilir.
+**BilgeKalemQ1**, araştırmacıların deney verilerini ve geçmiş yayınlarını kullanarak **tamamen yerel Ollama modelleri** üzerinde **Q1 seviyesinde** bilimsel makale üreten çok ajanlı bir yapay zeka sistemidir.
 
----
+## Sistem Mimarisi (7 Otonom Modül)
+- **StyleDNA:** Yazar üslubunu ChromaDB'ye kaydeder `[nomic-embed-text, qwen2.5:14b, ChromaDB]`.
+- **FigureCurator & DataLens:** Dosyaları ayrıştırır, konu ve taslak yapısını (outline) çıkarır `[minicpm-v, pandas, openpyxl]`.
+- **ChronoScribe:** Bölümleri akademik İngilizce ile kaleme alır `[qwen2.5:14b, LangGraph]`.
+- **CiteGuard:** Kaynakça ve DOI doğrular `[Semantic Scholar API, Crossref]`.
+- **RigorJudge & RefineForge:** Q1 hakem denetimi ve çok turlu revizyon yapar `[deepseek-r1:14b, qwen2.5:14b]`.
+- **JournalCompass & TemplateRenderer:** Şablon ve dergi eşleştirmesi sağlar `[docxtpl, LibreOffice, Playwright]`.
 
-## Sistem Mimarisi ve İş Akışı (LangGraph Pipeline)
-
-Sistem, birbirini besleyen **7 otonom modülden** oluşur:
-
-* **0. StyleDNA:** Eski yayınlarınızı tarayarak yazar profilinizi ve üslubunuzu ChromaDB'ye kaydeder `[nomic-embed-text, qwen2.5:14b, ChromaDB]`.
-* **1. FigureCurator & DataLens:** Çok formatlı görsel ve veri dosyalarını ayrıştırır, grafikleri sıralar ve *Figure Legends* yazar `[minicpm-v, pandas, openpyxl]`.
-* **2. ChronoScribe:** Makalenin bölümlerini aşamalı olarak yüksek akademik İngilizce ile kaleme alır `[qwen2.5:14b, LangGraph]`.
-* **3. CiteGuard:** Semantic Scholar ve Crossref API üzerinden gerçek makaleleri tarar, DOI doğrular ve MLA kaynakça oluşturur `[Semantic Scholar API, Crossref]`.
-* **4. RigorJudge:** Taslağı Q1 dergi hakemi sertliğinde denetler `[deepseek-r1:14b]`.
-* **5. RefineForge:** Veri uydurmadan, mevcut verilerle tartışmayı derinleştirip kısıtları işleyerek 2 tur revizyon yapar `[qwen2.5:14b]`.
-* **6. JournalCompass & TemplateRenderer:** **Life Sciences Makale Şablonu** (`sablonlar/life_sciences_sablon.docx`) üzerine metinleri ve şekilleri işler, uygun dergileri sıralar `[docxtpl, LibreOffice, Playwright]`.
-
----
-
-## Donanım ve Sistem Gereksinimleri
-
-* **İşletim Sistemi:** Ubuntu 24.04 LTS
-* **RAM:** Minimum 32 GB (64 GB RAM önerilir)
-* **İşlemci:** Çok çekirdekli CPU (`num_thread: 16`)
-* **GPU:** Opsiyonel (4 GB+ VRAM destekli NVIDIA GPU)
-
----
-
-## Kurulum ve Çalıştırma (Ubuntu 24.04)
-
-Depoyu klonlayıp kurulum betiğini çalıştırın:
-
-```bash
-git clone "https://github.com"
-cd BilgeKalemQ1
-chmod +x install.sh
-./install.sh
-```
-
-### Adım Adım Kullanım
-
-1. **Akademik Parmak İzi:** Geçmiş yayınlarınızı `eski_makaleler/` klasörüne koyun.
-2. **Dergi Şablonu:** Hazır **Life Sciences Makale Şablonu** (`sablonlar/life_sciences_sablon.docx`) depo içerisinde hazır gelmektedir; özel şablon kullanmak isterseniz bu dosyayı güncelleyebilirsiniz.
-3. **Künye ve Veriler:** `proje_bilgileri.yaml` dosyasını düzenleyin ve yeni verilerinizi `yeni_deney_verileri/` klasörüne atın.
-4. **Makale Üretimi:**
+## Kullanım
+1. Geçmiş yayınları `eski_makaleler/` klasörüne ekleyin.
+2. Yeni verileri `yeni_deney_verileri/` klasörüne atın (konu ve outline otomatik çıkarılır).
+3. Terminalde tek komutu çalıştırın:
    ```bash
-   ./venv/bin/python main.py
+   BilgeKalemQ1MakalemiYaz
    ```
-
----
-
-## Üretilen Çıktı Paketi (`ciktilar/`)
-
-* **`BilgeKalemQ1_Manuscript.docx` & `.pdf`:** Life Sciences Makale Şablonu formatında tamamlanmış makale kopyaları.
-* **`ciktilar/figures/`:** Yüksek çözünürlüklü figür dosyaları.
-* **`submission_checklist.md` & `dergi_onerileri.md`:** Yazar kontrol listesi ve dergi önerileri.
