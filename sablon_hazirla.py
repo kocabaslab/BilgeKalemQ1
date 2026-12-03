@@ -3,7 +3,7 @@ from docx import Document
 from docx.shared import Pt
 
 src = Path.home() / "BilgeKalemQ1/sablonlar/life-template.docx"
-dst = Path.home() / "BilgeKalemQ1/sablonlar/mdpi_life_sablon.docx"
+dst = Path.home() / "BilgeKalemQ1/sablonlar/life_sciences_sablon.docx"
 
 doc = Document(str(src))
 

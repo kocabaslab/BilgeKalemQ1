@@ -1,8 +1,6 @@
 makale_meta:
-  hedef_dergi: MDPI Life
-  calisma_konusu: Comparative Assessment of Small-Molecule Phosphatase Inhibitors
-    Alexidine Dihydrochloride, AS1949490, and bpV(HOpic) on Ex Vivo Hematopoietic
-    Stem Cell Function
+  hedef_dergi: Life Sciences
+  calisma_konusu: NOTE AMFK6 orijinal cm2
   anahtar_kelime_adaylari:
   - phosphatase inhibitors
   - GSA
@@ -20,15 +18,99 @@ kurumlar:
     Sciences, Istanbul Atlas University, 34408 Istanbul, Türkiye
 tesekkur_ve_fon: This research received no external funding.
 sablonlar:
-  word_sablonu: sablonlar/mdpi_life_sablon.docx
+  word_sablonu: sablonlar/life_sciences_sablon.docx
   latex_klasoru: sablonlar/mdpi_latex
 veri_eslestirme:
-- dosya: extracted_image1.png
-  veri_tablosu: Figure S2-AD MSC data.xlsx
-  kisa_aciklama: Results for extracted_image1
-- dosya: extracted_image2.png
-  veri_tablosu: Figure S1 hBM HSC data.xlsx
-  kisa_aciklama: Results for extracted_image2
-- dosya: extracted_image3.png
-  veri_tablosu: Figure UCB HSC data.xlsx
-  kisa_aciklama: Results for extracted_image3
+- dosya: figures/Figure_1.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A schematic representation of chemical structures used in chemistry
+    to represent the arrangement of atoms within a molecule.
+- dosya: figures/Figure_2.png
+  veri_tablosu: 20201126 amfk/AYNURA CFPAC II AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph with a trend line showing a relationship between two variables
+- dosya: figures/Figure_3.png
+  veri_tablosu: 20201126 amfk/AYNURA PANC1 AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a blue line and blue dots on a black
+    background.
+- dosya: figures/Figure_4.png
+  veri_tablosu: 20201126 amfk/AYNURA RS-4-11 AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend over time or another variable.
+- dosya: figures/Figure_5.png
+  veri_tablosu: 20201126 amfk/Arif hoca/VAP1.xlsx
+  kisa_aciklama: A graph depicting a trend with a line of best fit and data points.
+- dosya: figures/Figure_6.png
+  veri_tablosu: 20210128 amfk/AYNURA PANC1 AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted line, error bars, and numerical axes,
+    likely used to analyze experimental data.
+- dosya: figures/Figure_7.png
+  veri_tablosu: 20210128 amfk/onceki veriler/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with error bars and a fitted line, likely
+    representing some form of experimental data.
+- dosya: figures/Figure_8.png
+  veri_tablosu: 20210128 amfk/onceki veriler/AYNURA CFPAC II AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a fitted curve.
+- dosya: figures/Figure_9.png
+  veri_tablosu: 20210128 amfk/onceki veriler/AYNURA PANC1 AMFK IC50 DATA (1).xlsx
+  kisa_aciklama: A scatter plot with a fitted curve, likely representing a quantitative
+    relationship between two variables in a scientific study.
+- dosya: figures/Figure_10.png
+  veri_tablosu: 20210128 amfk/onceki veriler/AYNURA PANC1 AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted curve showing the relationship between
+    two variables.
+- dosya: figures/Figure_11.png
+  veri_tablosu: 20210128 amfk/onceki veriler/AYNURA RS-4-11 AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with error bars.
+- dosya: figures/Figure_12.png
+  veri_tablosu: Figures/AMFK Combined Data.xlsx
+  kisa_aciklama: A graph depicting a trend over time.
+- dosya: figures/Figure_13.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted line showing a negative correlation
+    between two variables.
+- dosya: figures/Figure_14.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with error bars.
+- dosya: figures/Figure_15.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a blue line and blue dots on a black
+    background.
+- dosya: figures/Figure_16.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted curve representing a relationship between
+    two variables.
+- dosya: figures/Figure_17.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with error bars.
+- dosya: figures/Figure_18.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted curve showing a trend in data
+- dosya: figures/Figure_19.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a line of best fit and error bars.
+- dosya: figures/Figure_20.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a fitted curve showing a negative correlation
+    between two variables.
+- dosya: figures/Figure_21.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A scatter plot with a trend line representing a negative correlation
+    between two variables.
+- dosya: figures/Figure_22.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a relationship between two variables.
+- dosya: figures/Figure_23.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a plateau followed by a sharp decline.
+- dosya: figures/Figure_24.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: Scientific figure from 1.png
+- dosya: figures/Figure_25.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a series of data points connected
+    by a line, showing a gradual increase followed by a sharp decrease.
+- dosya: figures/Figure_26.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a plateau followed by a sharp decline.
+- dosya: figures/Figure_27.png
+  veri_tablosu: 20201126 amfk/AYNURA CCRF-CEM AMFK IC50 DATA.xlsx
+  kisa_aciklama: A graph depicting a trend with a blue line and blue dots.

@@ -21,7 +21,7 @@ def main():
         "config_path": str(cfg_path),
         "past_papers_dir": str(PAST_PAPERS_DIR),
         "raw_data_dir": str(RAW_DATA_DIR),
-        "docx_template_path": str(BASE_DIR / sablonlar.get("word_sablonu", "sablonlar/mdpi_life_sablon.docx")),
+        "docx_template_path": str(BASE_DIR / sablonlar.get("word_sablonu", "sablonlar/life_sciences_sablon.docx")),
         "latex_template_dir": str(BASE_DIR / sablonlar.get("latex_klasoru", "sablonlar/mdpi_latex")),
         "author_profile": None,
         "figures": [],

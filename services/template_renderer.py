@@ -100,7 +100,7 @@ def render_final_templates(state: AetherState) -> dict:
 
     word_count = len((context["introduction"] + " " + context["materials_and_methods"] + " " + context["results"] + " " + context["discussion"]).split())
     checklist = [
-        "# MDPI Life — Q1 Submission Package Checklist\n",
+        "# Life Sciences — Q1 Submission Package Checklist\n",
         f"- [{'x' if word_count >= 2500 else ' '}] **Kelime Sayısı ve Derinlik:** Ana metin ~{word_count} kelime.",
         f"- [{'x' if len(citations) >= 20 else ' '}] **Literatür ve DOI Doğrulaması:** {len(citations)} adet doğrulanmış MLA kaynak eklendi.",
         f"- [{'x' if img_count > 0 else ' '}] **Submission-Ready Figürler:** {img_count} adet şekil hem makaleye gömüldü hem de `ciktilar/figures/` klasörüne ayrı dosyalar olarak kaydedildi.",
