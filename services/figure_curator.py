@@ -42,12 +42,10 @@ def curate_and_prepare_workspace(config_path: Path):
     figures_dir = RAW_DATA_DIR / "figures"
     candidates_dir = RAW_DATA_DIR / "_aday_gorseller"
 
-    if figures_dir.exists():
-        shutil.rmtree(figures_dir)
-    if candidates_dir.exists():
-        shutil.rmtree(candidates_dir)
-    figures_dir.mkdir(parents=True, exist_ok=True)
-    candidates_dir.mkdir(parents=True, exist_ok=True)
+    for d in (figures_dir, candidates_dir):
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True, exist_ok=True)
 
     all_files = [
         f for f in RAW_DATA_DIR.rglob("*")
@@ -59,7 +57,6 @@ def curate_and_prepare_workspace(config_path: Path):
     excel_files = sorted([f for f in all_files if f.suffix.lower() in {".xlsx", ".xls", ".csv"}])
     direct_images = [f for f in all_files if f.suffix.lower() in {".png", ".jpg", ".jpeg", ".tif", ".tiff"}]
 
-    # 1. Metinleri ve gömülü medyaları çıkar
     extracted_notes = []
     study_topic = "Scientific Research Study"
     seen_hashes = set()
@@ -116,62 +113,42 @@ def curate_and_prepare_workspace(config_path: Path):
 
     print(f"  -> {len(docx_files)} Word, {len(pptx_files)} PowerPoint, {len(excel_files)} Excel/CSV ve {len(candidate_images)} aday görsel bulundu.")
 
-    # 2. Vision LLM ile bilimsel figürleri seç ve tanımla
     vision_llm = ChatOllama(model=MODELS["vision"], base_url=OLLAMA_BASE_URL, keep_alive=0, **SAFE_OLLAMA_OPTIONS)
     valid_candidates = []
 
-    for idx, (c_path, origin) in enumerate(candidate_images, start=1):
-        img_b64 = base64.b64encode(c_path.read_bytes()).decode("utf-8")
-        msg = HumanMessage(
-            content=[
-                {
-                    "type": "text",
-                    "text": (
-                        "Analyze this image from a scientific research folder. Is this a genuine scientific figure (e.g., bar chart, graph, flow cytometry plot, microscopy, gel, schematic)? "
-                        "Reply ONLY in JSON: {\"is_scientific\": true/false, \"summary\": \"1-sentence description of axes, groups, and what is measured\"}"
-                    ),
-                },
-                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
-            ]
-        )
+    for c_path, origin in candidate_images:
         try:
+            img_b64 = base64.b64encode(c_path.read_bytes()).decode("utf-8")
+            msg = HumanMessage(
+                content=[
+                    {
+                        "type": "text",
+                        "text": (
+                            "Is this image a scientific chart, graph, microscopy, or experimental figure? "
+                            "Reply ONLY in JSON: {\"is_scientific\": true, \"summary\": \"short description of axes and data\"}"
+                        ),
+                    },
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},
+                ]
+            )
             res = vision_llm.invoke([msg]).content
             clean_j = res[res.find("{"):res.rfind("}")+1]
             info = json.loads(clean_j)
             if info.get("is_scientific", True):
-                valid_candidates.append({"path": c_path, "origin": origin, "summary": info.get("summary", c_path.name)})
+                valid_candidates.append({"path": c_path, "origin": origin, "summary": info.get("summary", f"Figure from {origin}")})
         except Exception:
-            valid_candidates.append({"path": c_path, "origin": origin, "summary": f"Scientific figure from {origin}"})
+            # Görsel model hata verirse geçerli çözünürlükteki adayı kaybetme
+            valid_candidates.append({"path": c_path, "origin": origin, "summary": f"Experimental figure extracted from {origin}"})
 
-    # 3. StyleDNA mantığına göre figürleri sırala ve figures/ klasörüne kopyala
-    profile_path = BASE_DIR / "author_profile.json"
-    style_order = profile_path.read_text(encoding="utf-8") if profile_path.exists() else "Standard Q1 logical flow"
-
-    ordered_indices = list(range(len(valid_candidates)))
-    if len(valid_candidates) > 1:
-        writer_llm = ChatOllama(model=MODELS["writer"], base_url=OLLAMA_BASE_URL, format="json", keep_alive="5m", **SAFE_OLLAMA_OPTIONS)
-        cand_list_txt = "\n".join(f"{i}: [{c['origin']}] {c['summary']}" for i, c in enumerate(valid_candidates))
-        rank_prompt = f"""
-        Order these scientific figures into the most logical Q1 manuscript sequence (e.g., viability/screening first, primary stem cell expansion second, specialized subsets/mechanisms next) matching the author's StyleDNA:
-        {style_order[:1500]}
-        CANDIDATES:
-        {cand_list_txt}
-        Return ONLY a JSON object with the ordered list of integer indices: {{"ordered_indices": [0, 1, ...]}}
-        """
-        try:
-            r_res = writer_llm.invoke(rank_prompt).content
-            parsed_idx = json.loads(r_res).get("ordered_indices", [])
-            if len(parsed_idx) == len(valid_candidates):
-                ordered_indices = parsed_idx
-        except Exception:
-            pass
+    # Eğer filtreleme sonucu liste boş kaldıysa tüm geçerli adayları koru
+    if not valid_candidates and candidate_images:
+        valid_candidates = [{"path": p, "origin": o, "summary": f"Experimental figure from {o}"} for p, o in candidate_images]
 
     veri_eslestirme = []
-    for fig_no, orig_idx in enumerate(ordered_indices, start=1):
-        cand = valid_candidates[orig_idx]
+    for fig_no, cand in enumerate(valid_candidates, start=1):
         ext = cand["path"].suffix.lower()
         final_name = f"Figure_{fig_no}{ext}"
-        shutil.copy(cand["path"], figures_dir / final_name)
+        shutil.copy2(cand["path"], figures_dir / final_name)
 
         matched_tbl = str(excel_files[fig_no - 1].relative_to(RAW_DATA_DIR)) if (fig_no - 1) < len(excel_files) else (str(excel_files[0].relative_to(RAW_DATA_DIR)) if excel_files else None)
         veri_eslestirme.append({
@@ -179,7 +156,7 @@ def curate_and_prepare_workspace(config_path: Path):
             "veri_tablosu": matched_tbl,
             "kisa_aciklama": cand["summary"],
         })
-        print(f"  -> Seçildi ve sıralandı: figures/{final_name} ({cand['summary'][:65]}...)")
+        print(f"  -> Seçildi: figures/{final_name} ({cand['summary'][:60]}...)")
 
     shutil.rmtree(candidates_dir, ignore_errors=True)
 
@@ -187,4 +164,4 @@ def curate_and_prepare_workspace(config_path: Path):
     cfg.setdefault("makale_meta", {})["calisma_konusu"] = study_topic
     cfg["veri_eslestirme"] = veri_eslestirme
     config_path.write_text(yaml.dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
-    print(f"[Figür Küratörü] Toplam {len(veri_eslestirme)} uygun figür '{figures_dir}' klasörüne yerleştirildi.")
+    print(f"[Figür Küratörü] Toplam {len(veri_eslestirme)} figür '{figures_dir}' klasörüne kaydedildi.")
