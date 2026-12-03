@@ -55,9 +55,8 @@ def render_final_templates(state: AetherState) -> dict:
     # Şablon dosyasını güvenli şekilde bul
     tpl_path = Path(state["docx_template_path"])
     if not tpl_path.exists():
-        for alt in ["sablonlar/life_sciences_sablon.docx", "sablonlar/mdpi_life_sablon.docx"]:
-            if (BASE_DIR / alt).exists():
-                tpl_path = BASE_DIR / alt
+        for alt_path in sorted((BASE_DIR / "sablonlar").glob("*.docx")):
+            tpl_path = alt_path
                 break
 
     doc = DocxTemplate(str(tpl_path)) if tpl_path.exists() else Document()
