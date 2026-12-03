@@ -14,7 +14,7 @@ Sistem, birbirini besleyen **7 otonom modülden** oluşur:
 * **3. CiteGuard:** Semantic Scholar ve Crossref API üzerinden gerçek makaleleri tarar, DOI doğrular ve MLA kaynakça oluşturur `[Semantic Scholar API, Crossref]`.
 * **4. RigorJudge:** Taslağı Q1 dergi hakemi sertliğinde denetler `[deepseek-r1:14b]`.
 * **5. RefineForge:** Veri uydurmadan, mevcut verilerle tartışmayı derinleştirip kısıtları işleyerek 2 tur revizyon yapar `[qwen2.5:14b]`.
-* **6. JournalCompass & TemplateRenderer:** Resmi MDPI şablonuna metinleri ve şekilleri işler, uygun dergileri sıralar `[docxtpl, LibreOffice, Playwright]`.
+* **6. JournalCompass & TemplateRenderer:** Life Sciences Makale Şablonu üzerine metinleri ve şekilleri işler, uygun dergileri sıralar `[docxtpl, LibreOffice, Playwright]`.
 
 ---
 
@@ -41,7 +41,7 @@ chmod +x install.sh
 ### Adım Adım Kullanım
 
 1. **Akademik Parmak İzi:** Geçmiş yayınlarınızı `eski_makaleler/` klasörüne koyun.
-2. **Dergi Şablonu:** MDPI şablonunuzu `sablonlar/` klasörüne ekleyip dönüştürün:
+2. **Dergi Şablonu:** Life Sciences Makale Şablonu dosyanızı `sablonlar/` klasörüne ekleyip dönüştürün:
    ```bash
    libreoffice --headless --convert-to docx sablonlar/life-template.dot --outdir sablonlar/
    ./venv/bin/python sablon_hazirla.py
@@ -56,8 +56,6 @@ chmod +x install.sh
 
 ## Üretilen Çıktı Paketi (`ciktilar/`)
 
-* **`BilgeKalemQ1_Manuscript.docx` & `.pdf`:** MDPI formatında tamamlanmış makale kopyaları.
+* **`BilgeKalemQ1_Manuscript.docx` & `.pdf`:** Life Sciences Makale Şablonu formatında tamamlanmış makale kopyaları.
 * **`ciktilar/figures/`:** Yüksek çözünürlüklü figür dosyaları.
-* **`submission_checklist.md` & `dergi_onerileri.md`:** Yazar kontrol listesi ve MDPI Journal Finder önerileri.
-
-> Tam README içeriğinin detaylarını ve kod bloklarını kaynak depoda bulabilirsiniz [https://github.com].
+* **`submission_checklist.md` & `dergi_onerileri.md`:** Yazar kontrol listesi ve dergi önerileri.
