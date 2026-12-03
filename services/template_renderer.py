@@ -25,8 +25,9 @@ def _ensure_png(img_path: Path, out_dir: Path, name_prefix: str) -> Path | None:
     target_png = out_dir / f"{name_prefix}.png"
     try:
         if img_path.suffix.lower() in {".png", ".jpg", ".jpeg"}:
-            shutil.copy2(img_path, target_png if img_path.suffix.lower() == ".png" else out_dir / f"{name_prefix}{img_path.suffix.lower()}")
-            return target_png if img_path.suffix.lower() == ".png" else out_dir / f"{name_prefix}{img_path.suffix.lower()}"
+            dest = target_png if img_path.suffix.lower() == ".png" else out_dir / f"{name_prefix}{img_path.suffix.lower()}"
+            shutil.copy2(img_path, dest)
+            return dest
         doc = pymupdf.open(img_path)
         pix = doc[0].get_pixmap(dpi=300)
         pix.save(str(target_png))
@@ -52,13 +53,14 @@ def render_final_templates(state: AetherState) -> dict:
 
     refs_text = "\n".join(f"{i}. {c.mla_formatted}" for i, c in enumerate(citations, start=1))
 
-    # Şablon dosyasını güvenli şekilde bul
+    # sablonlar/ klasöründeki mevcut .docx dosyasını otomatik bul
     tpl_path = Path(state["docx_template_path"])
     if not tpl_path.exists():
-        for alt_path in sorted((BASE_DIR / "sablonlar").glob("*.docx")):
-            tpl_path = alt_path
-                break
+        found_templates = sorted((BASE_DIR / "sablonlar").glob("*.docx"))
+        if found_templates:
+            tpl_path = found_templates[0]
 
+    print(f"  -> Kullanılan şablon: {tpl_path.name}")
     doc = DocxTemplate(str(tpl_path)) if tpl_path.exists() else Document()
 
     # İlk 6 figürü ana makaleye, geri kalanları supplementary_figures/ klasörüne ayır
