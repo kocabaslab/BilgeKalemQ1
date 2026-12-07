@@ -42,7 +42,7 @@ def run_chrono_scribe(state: AetherState) -> dict:
     methods = _ask_writer(
         llm, sys_role,
         f"""Write a detailed, reproducible 'Materials and Methods' section in English divided into numbered subsections (2.1., 2.2., etc., each heading on its own line).
-        Describe ONLY the methods actually performed in the EXPERIMENTAL NOTES. Cite relevant group protocols using [SELF_1], [SELF_2].
+        Describe ONLY the methods actually performed in the EXPERIMENTAL NOTES. If spectral characterization data (e.g., 1H-NMR, 13C-NMR, FTIR, HRMS, MS peak assignments and chemical shifts) are present in the notes, include a dedicated subsection (e.g., '2.1. Chemical Characterization and Spectral Data') reporting the exact spectral peaks and refer readers to the Supplementary Materials for full spectra. Cite relevant group protocols using [SELF_1], [SELF_2].
         AUTHOR'S PAST PAPERS: {self_cits_prompt}
         EXPERIMENTAL NOTES:\n{exp_notes[:6000]}"""
     )

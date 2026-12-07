@@ -154,6 +154,29 @@ def render_final_templates(state: AetherState) -> dict:
     chk_path = OUTPUT_DIR / "submission_checklist.md"
     chk_path.write_text("\n".join(checklist), encoding="utf-8")
 
+
+    # 3. Supplementary_Materials.docx (Spektrum yorumları, ham tablolar ve ek figürler)
+    supp_doc_out = OUTPUT_DIR / "Supplementary_Materials.docx"
+    sdoc = Document()
+    sdoc.add_heading("Supplementary Materials", level=0)
+    sdoc.add_paragraph(f"Manuscript: {context['title']}")
+
+    notes_path = raw_dir / "deney_notlari.txt"
+    if notes_path.exists():
+        sdoc.add_heading("Supplementary Note 1: Spectral Characterization and Experimental Data Logs", level=1)
+        sdoc.add_paragraph(notes_path.read_text(encoding="utf-8")[:15000])
+
+    supp_imgs = sorted(supp_figures_dir.glob("*.png"))
+    if supp_imgs:
+        sdoc.add_heading("Supplementary Figures", level=1)
+        for s_img in supp_imgs:
+            p_si = sdoc.add_paragraph()
+            p_si.alignment = 1
+            p_si.add_run().add_picture(str(s_img), width=Mm(135))
+            sdoc.add_paragraph(f"{s_img.stem.replace('_', ' ')}.")
+    sdoc.save(str(supp_doc_out))
+    print(f"  -> Supplementary Dosya  : {supp_doc_out}")
+
     print(f"  -> Word Makale          : {docx_out}")
     print(f"  -> PDF Makale           : {pdf_out}")
     print(f"  -> Ana Figürler         : {out_figures_dir} ({main_img_count} adet)")
