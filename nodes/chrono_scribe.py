@@ -36,7 +36,7 @@ def run_chrono_scribe(state: AetherState) -> dict:
     self_cits_prompt = "\n".join(f"{c.cite_key}: {c.title} ({c.year})" for c in self_cits) if self_cits else "None"
 
     llm = ChatOllama(model=MODELS["writer"], base_url=OLLAMA_BASE_URL, keep_alive="15m", **SAFE_OLLAMA_OPTIONS)
-    sys_role = f"You are a senior principal investigator publishing in Q1 journals. Adopt this tone and statistical style: {style_notes}"
+    sys_role = f"You are a senior principal investigator publishing in Q1 journals. CRITICAL: Ignore any biological topics (such as HSPC or cardiac cells) mentioned inside the style profile; adopt ONLY its formal tone and statistical notation, and base 100% of the manuscript topic on EXPERIMENTAL NOTES."
 
     print("  -> 1/5: Materials and Methods yazılıyor...")
     methods = _ask_writer(
@@ -44,7 +44,7 @@ def run_chrono_scribe(state: AetherState) -> dict:
         f"""Write a detailed, reproducible 'Materials and Methods' section in English divided into numbered subsections (2.1., 2.2., etc., each heading on its own line).
         Describe ONLY the methods actually performed in the EXPERIMENTAL NOTES. If spectral characterization data (e.g., 1H-NMR, 13C-NMR, FTIR, HRMS, MS peak assignments and chemical shifts) are present in the notes, include a dedicated subsection (e.g., '2.1. Chemical Characterization and Spectral Data') reporting the exact spectral peaks and refer readers to the Supplementary Materials for full spectra. Cite relevant group protocols using [SELF_1], [SELF_2].
         AUTHOR'S PAST PAPERS: {self_cits_prompt}
-        EXPERIMENTAL NOTES:\n{exp_notes[:6000]}"""
+        EXPERIMENTAL NOTES:\n{exp_notes[:12000]}"""
     )
 
     print("  -> 2/5: Results yazılıyor...")
@@ -53,7 +53,7 @@ def run_chrono_scribe(state: AetherState) -> dict:
         f"""Write a comprehensive 'Results' section in English divided into numbered subsections (3.1., 3.2., etc., each heading on its own line).
         Report exact values, concentrations, cell lines, and p-values strictly from the DATASETS and EXPERIMENTAL NOTES. Reference ONLY Figure 1 through Figure 6.
         DATASETS:\n{stats_text[:5500]}
-        EXPERIMENTAL NOTES:\n{exp_notes[:4500]}
+        EXPERIMENTAL NOTES:\n{exp_notes[:9000]}
         MAIN FIGURES (1-6):\n{figures_text}"""
     )
 
@@ -62,7 +62,7 @@ def run_chrono_scribe(state: AetherState) -> dict:
         llm, sys_role,
         f"""Write a 5-paragraph Q1 'Introduction' in English (at least 750 words) covering: (1) biological/clinical significance, (2) current therapeutic limitations, (3) molecular mechanism of the target pathway, (4) rationale building on our group's prior studies ([SELF_1], [SELF_2]), and (5) study objectives and main findings. Use [REF] for external citations.
         AUTHOR'S PAST PAPERS: {self_cits_prompt}
-        STUDY NOTES:\n{exp_notes[:4000]}"""
+        STUDY NOTES:\n{exp_notes[:8000]}"""
     )
 
     print("  -> 4/5: Discussion ve Limitations yazılıyor...")
