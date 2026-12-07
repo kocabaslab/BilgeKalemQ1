@@ -10,8 +10,8 @@ CHROMA_DB_DIR = BASE_DIR / ".chromadb"
 OLLAMA_BASE_URL = "http://localhost:11434"
 
 SAFE_OLLAMA_OPTIONS = {
-    "num_thread": 16,
-    "num_ctx": 16384,
+    "num_thread": 20,
+    "num_ctx": 8192,
     "temperature": 0.2,
 }
 

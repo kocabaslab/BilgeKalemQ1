@@ -42,6 +42,8 @@ def curate_and_prepare_workspace(config_path: Path):
     figures_dir = RAW_DATA_DIR / "figures"
     candidates_dir = RAW_DATA_DIR / "_aday_gorseller"
 
+    for old_ext in RAW_DATA_DIR.glob("extracted_*"):
+        old_ext.unlink(missing_ok=True)
     for d in (figures_dir, candidates_dir):
         if d.exists():
             shutil.rmtree(d)
