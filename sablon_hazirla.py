@@ -2,7 +2,7 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt
 
-src = Path.home() / "BilgeKalemQ1/sablonlar/life-template.docx"
+src = next((Path.home() / "BilgeKalemQ1/sablonlar").glob("*.doc*"), None)
 dst = Path.home() / "BilgeKalemQ1/sablonlar/life_sciences_sablon.docx"
 
 doc = Document(str(src))
@@ -48,7 +48,7 @@ sections = [
     ("Data Availability Statement:", "The data presented in this study are available on request from the corresponding author."),
     ("Conflicts of Interest:", "The authors declare no conflict of interest."),
     ("References", "{{references}}"),
-    ("Figures and Figure Legends", "{{figures_block}}"),
+    ("Figures and Figure Legends", ""),
 ]
 
 for heading, tag in sections:
@@ -58,10 +58,22 @@ for heading, tag in sections:
     run_h.font.name = "Palatino Linotype"
     run_h.font.size = Pt(10)
 
-    body = doc.add_paragraph()
-    run_b = body.add_run(tag)
-    run_b.font.name = "Palatino Linotype"
-    run_b.font.size = Pt(10)
+    if tag:
+        body = doc.add_paragraph()
+        run_b = body.add_run(tag)
+        run_b.font.name = "Palatino Linotype"
+        run_b.font.size = Pt(10)
+
+# 6 adet bağımsız resim + hemen altında Figure Legend yuvası ekle
+for i in range(1, 7):
+    p_img = doc.add_paragraph()
+    p_img.alignment = 1
+    p_img.add_run(f"{{{{fig_img_{i}}}}}")
+
+    p_leg = doc.add_paragraph()
+    r_leg = p_leg.add_run(f"{{{{fig_leg_{i}}}}}")
+    r_leg.font.name = "Palatino Linotype"
+    r_leg.font.size = Pt(9.5)
 
 doc.save(str(dst))
-print(f"Güncel MDPI şablonu hazır: {dst}")
+print(f"InlineImage destekli temiz şablon oluşturuldu: {dst}")
