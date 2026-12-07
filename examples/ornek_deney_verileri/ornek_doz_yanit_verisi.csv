@@ -1,0 +1,8 @@
+Compound,Concentration_uM,Cell_Line,Viability_Percent,SD,P_Value
+DMSO_Control,0.0,HeLa,100.0,3.2,1.0000
+Compound_X1,0.1,HeLa,94.5,4.1,0.1840
+Compound_X1,1.0,HeLa,68.2,3.8,0.0042
+Compound_X1,10.0,HeLa,24.1,2.9,0.0001
+Compound_X2,0.1,HeLa,98.1,2.7,0.5120
+Compound_X2,1.0,HeLa,89.4,3.5,0.0410
+Compound_X2,10.0,HeLa,61.0,4.4,0.0028

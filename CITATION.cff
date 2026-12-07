@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BilgeKalemQ1 in your research or manuscript preparation, please cite this software using the metadata below."
+type: software
+title: "BilgeKalemQ1: Autonomous Local Multi-Agent System for Q1 Scientific Manuscript Generation and Peer Review"
+version: 1.0.0
+date-released: 2026-12-07
+url: "https://github.com"
+repository-code: "https://github.com"
+license: MIT
+authors:
+  - family-names: "Kocabas"
+    given-names: "Fatih"
+    affiliation: "Istanbul Atlas University"
+keywords:
+  - artificial intelligence
+  - multi-agent systems
+  - scientific writing
+  - local LLM
+  - Ollama
+  - automated peer review

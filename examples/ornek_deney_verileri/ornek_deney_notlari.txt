@@ -1,0 +1,4 @@
+Title: In Vitro Cytotoxicity Evaluation of Synthetic Small Molecules Compound_X1 and Compound_X2 in HeLa Cells
+
+Experimental Summary:
+HeLa cells were cultured in DMEM supplemented with 10% FBS and treated with Compound_X1 and Compound_X2 at 0.1, 1.0, and 10.0 uM for 48 hours. Cell viability was measured via WST-1 assay normalized to 0.1% DMSO control (n=3 independent replicates). Compound_X1 demonstrated potent dose-dependent cytotoxicity (IC50 = 2.4 uM, p < 0.01 at 1.0 uM), whereas Compound_X2 showed moderate activity (IC50 > 10 uM).
