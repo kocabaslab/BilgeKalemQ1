@@ -11,7 +11,7 @@ from services.template_renderer import render_final_templates
 
 
 def should_continue_review(state: AetherState) -> str:
-    if state.get("review_round", 0) < 1:
+    if state.get("review_round", 0) <= 1:
         return "refine_forge"
     return "render_templates"
 

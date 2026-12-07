@@ -54,6 +54,7 @@ def curate_and_prepare_workspace(config_path: Path):
         if f.is_file() and "figures" not in f.parts and "_aday_gorseller" not in f.parts
     ]
 
+    txt_files = [f for f in all_files if f.suffix.lower() in {".txt", ".md"} and f.name != "deney_notlari.txt"]
     docx_files = [f for f in all_files if f.suffix.lower() == ".docx"]
     pptx_files = [f for f in all_files if f.suffix.lower() == ".pptx"]
     excel_files = sorted([f for f in all_files if f.suffix.lower() in {".xlsx", ".xls", ".csv"}])
@@ -76,6 +77,13 @@ def curate_and_prepare_workspace(config_path: Path):
         else:
             out_p.unlink(missing_ok=True)
 
+    for tf in txt_files:
+        raw_t = tf.read_text(encoding="utf-8", errors="ignore").strip()
+        if raw_t:
+            first_line = raw_t.splitlines()[0].replace("Title:", "").strip()
+            if first_line and study_topic == "Scientific Research Study":
+                study_topic = first_line[:250]
+            extracted_notes.append(f"=== TEXT NOTES: {tf.name} ===\n" + raw_t)
     for df in docx_files:
         try:
             doc = Document(str(df))

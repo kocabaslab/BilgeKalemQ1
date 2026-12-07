@@ -51,7 +51,7 @@ def run_data_lens(state: AetherState) -> dict:
                             f"Write a concise Q1 scientific Figure Legend in ENGLISH starting strictly with 'Figure {idx}.'.\n"
                             f"CRITICAL RULE: Read ONLY the exact title, X-axis label, Y-axis label, and compound name printed directly on this image. "
                             f"NEVER mention compounds or cell lines not visible on this specific image, and NEVER include researcher first names.\n"
-                            f"Describe the dose-response curve, IC50 trend, and error bars in 3 clear sentences."
+                            f"Identify whether this image is a system architecture flowchart, a quantitative plot, or microscopy, and accurately describe all visible boxes, arrows, axes, or metrics in 3 clear sentences."
                         ),
                     },
                     {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{img_b64}"}},

@@ -15,7 +15,7 @@ def _format_mla(authors: list[str], title: str, journal: str, year: int, doi: st
         author_str = f"{authors[0]}, and {authors[1]}."
     else:
         author_str = f"{authors[0]}, et al."
-    return f'{author_str} "{title}." {journal}, {year}, https://doi.org{clean_doi}.'
+    return f'{author_str} "{title}." {journal}, {year}, https://doi.org{clean_doi.lstrip("/")}.'
 
 def _search_semantic_scholar(query: str, limit: int = 5) -> list[dict]:
     url = "https://semanticscholar.org"
