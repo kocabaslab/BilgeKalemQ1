@@ -88,7 +88,7 @@ def select_relevant_self_citations(study_topic: str, exp_notes: str, max_count: 
     llm = ChatOllama(model=MODELS["writer"], base_url=OLLAMA_BASE_URL, format="json", keep_alive="5m", **SAFE_OLLAMA_OPTIONS)
     titles_txt = "\n".join(f"{i}: {p['title']} ({p['year']})" for i, p in enumerate(catalog))
     prompt = f"""
-    Select up to {max_count} of the author's previous publications below that are most relevant in methodology or biological topic to the current study.
+    Select ONLY publications from the author's previous works below that are directly relevant (return empty list [] if none match) in methodology or biological topic to the current study.
     CURRENT STUDY: {study_topic} | {exp_notes[:1000]}
     AUTHOR'S PREVIOUS PAPERS:
     {titles_txt}
