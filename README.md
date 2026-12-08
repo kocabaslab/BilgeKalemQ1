@@ -57,3 +57,6 @@ chmod +x install.sh
 * **`BilgeKalemQ1_Manuscript.docx` & `.pdf`:** Life Sciences Makale Şablonu formatında, şekilleri ve *Figure Legends* metinleri yerleştirilmiş tamamlanmış makale dosyaları.
 * **`ciktilar/figures/`:** Dergi sistemine ayrı yüklenecek yüksek çözünürlüklü figür dosyaları.
 * **`submission_checklist.md` & `dergi_onerileri.md`:** Yazar kontrol listesi ve dergi önerileri.
+
+## Teknik Rehber
+Detaylı mimari, benchmark ve kullanım kılavuzu için [Teknik Rehber](docs/TECHNICAL_GUIDE_AND_BENCHMARKS.md) dosyasına bakın.

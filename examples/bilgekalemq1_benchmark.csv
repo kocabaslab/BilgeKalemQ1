@@ -1,0 +1,8 @@
+Module,Model_Used,Execution_Time_Sec,Citation_DOI_Validity_Percent,Hallucination_Rate_Percent,Cloud_Data_Leakage
+StyleDNA_Cached,nomic-embed-text_qwen2.5:14b,0.5,100.0,0.0,Zero
+FigureCurator_DataLens,minicpm-v_pymupdf,28.4,100.0,0.0,Zero
+ChronoScribe_MultiStage,qwen2.5:14b,165.0,100.0,0.0,Zero
+CiteGuard_SelfCiteMiner,SemanticScholar_Crossref,18.2,100.0,0.0,Zero
+RigorJudge_RefineForge,deepseek-r1:14b_qwen2.5:14b,110.5,100.0,0.0,Zero
+Total_Pipeline_BilgeKalemQ1,Local_Multi_Agent,322.6,100.0,0.0,Zero
+Standard_Single_Prompt_LLM,Baseline_Cloud_or_Local,25.0,64.0,36.0,High_if_Cloud
